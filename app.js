@@ -1,4 +1,5 @@
 const defaultFiles = [
+  { name: "圓形底色", url: "assets/logo-circle.svg" },
   { name: "紅樓背景", url: "assets/logo-background.svg" },
   { name: "文字", url: "assets/logo-font.svg" },
 ];
