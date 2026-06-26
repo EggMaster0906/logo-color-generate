@@ -229,7 +229,36 @@ function renderPalette() {
 
     const text = document.createElement("div");
     text.className = "swatch-text";
-    text.innerHTML = `<strong>${escapeHtml(layer.name)}</strong><span>${layer.color.toUpperCase()}</span>`;
+
+    const name = document.createElement("strong");
+    name.textContent = layer.name;
+
+    const codeInput = document.createElement("input");
+    codeInput.className = "swatch-code";
+    codeInput.type = "text";
+    codeInput.value = layer.color.toUpperCase();
+    codeInput.maxLength = 7;
+    codeInput.spellcheck = false;
+    codeInput.setAttribute("aria-label", `${layer.name} 色碼`);
+    codeInput.addEventListener("input", () => {
+      const normalizedColor = normalizeHexColor(codeInput.value);
+      codeInput.classList.toggle("is-invalid", !normalizedColor);
+
+      if (!normalizedColor) return;
+
+      layer.color = normalizedColor;
+      codeInput.value = normalizedColor.toUpperCase();
+      chip.style.background = normalizedColor;
+      renderPreview();
+      renderLayers();
+    });
+    codeInput.addEventListener("blur", () => {
+      const normalizedColor = normalizeHexColor(codeInput.value);
+      codeInput.value = (normalizedColor || layer.color).toUpperCase();
+      codeInput.classList.remove("is-invalid");
+    });
+
+    text.append(name, codeInput);
 
     swatch.append(chip, text);
     paletteStrip.append(swatch);
@@ -427,16 +456,20 @@ function relativeLuminance({ r, g, b }) {
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
 }
 
-function escapeHtml(value) {
-  return value.replace(/[&<>"']/g, (character) => {
-    return {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;",
-    }[character];
-  });
+function normalizeHexColor(value) {
+  const raw = value.trim().replace(/^#/, "");
+  if (/^[0-9a-f]{3}$/i.test(raw)) {
+    return `#${raw
+      .split("")
+      .map((character) => character + character)
+      .join("")}`;
+  }
+
+  if (/^[0-9a-f]{6}$/i.test(raw)) {
+    return `#${raw}`;
+  }
+
+  return "";
 }
 
 svgInput.addEventListener("change", async (event) => {

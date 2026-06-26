@@ -165,7 +165,7 @@ h1 {
 
 .palette-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 10px;
 }
 
@@ -193,18 +193,36 @@ h1 {
   font-size: 0.86rem;
 }
 
-.swatch-text strong,
-.swatch-text span {
+.swatch-text strong {
   display: block;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.swatch-text span {
-  margin-top: 2px;
+.swatch-code {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
   color: var(--muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86rem;
+  text-transform: uppercase;
+}
+
+.swatch-code:focus {
+  outline: 0;
+  border-bottom-color: var(--accent);
+  color: var(--ink);
+}
+
+.swatch-code.is-invalid {
+  border-bottom-color: #c2410c;
+  color: #c2410c;
 }
 
 .control-panel {
