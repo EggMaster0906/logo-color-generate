@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>學生會 Logo 配色測試</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="Logo 預覽">
+        <div class="preview-toolbar">
+          <div>
+            <p class="eyebrow">Logo Color Generator</p>
+            <h1>學生會 Logo 配色測試</h1>
+          </div>
+          <div class="toolbar-actions">
+            <button id="randomizeBtn" class="primary-button" type="button">隨機配色</button>
+            <button id="downloadBtn" type="button">匯出 SVG</button>
+          </div>
+        </div>
+
+        <div class="preview-wrap">
+          <div id="previewStage" class="preview-stage" aria-label="Logo 套色預覽"></div>
+        </div>
+
+        <div class="palette-strip" id="paletteStrip" aria-label="目前色票"></div>
+      </section>
+
+      <aside class="control-panel" aria-label="配色控制">
+        <div class="panel-section">
+          <label class="file-drop" for="svgInput">
+            <span>上傳 SVG 圖層</span>
+            <small>可一次選多個檔案，會自動置中疊合</small>
+          </label>
+          <input id="svgInput" type="file" accept=".svg,image/svg+xml" multiple />
+          <div class="inline-actions">
+            <button id="sampleBtn" type="button">恢復範例</button>
+            <button id="clearBtn" type="button">清空</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-title">配色模式</div>
+          <div class="segmented-control" role="group" aria-label="配色模式">
+            <button class="mode-button is-active" type="button" data-mode="balanced">均衡</button>
+            <button class="mode-button" type="button" data-mode="soft">柔和</button>
+            <button class="mode-button" type="button" data-mode="bold">醒目</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-title">圖層</div>
+          <div id="layerList" class="layer-list"></div>
+        </div>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
